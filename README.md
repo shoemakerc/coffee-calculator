@@ -23,6 +23,8 @@ npm run build   # static export to out/
 
 The app is served at `/coffee-calculator/`, so `basePath` is set in `next.config.ts`. Locally, open `/coffee-calculator/` rather than `/`.
 
+ESLint is on version 10, but three plugins that `eslint-config-next` pulls in (`eslint-plugin-react`, `eslint-plugin-import` and `eslint-plugin-jsx-a11y`) still only declare support for 9. The `overrides` block in `package.json` lets npm install them anyway, and every rule Next turns on works on 10. Delete the block once those plugins list ESLint 10 in their `peerDependencies`.
+
 ## How it's organized
 
 | Path | What's there |
